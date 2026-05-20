@@ -1,0 +1,81 @@
+#1A: Perform matrix addition, multiplication, and scalar operations.
+
+# Function to input a matrix from user
+def input_matrix(rows, cols, name="Matrix"):
+    print(f"Enter elements of {name} ({rows}x{cols}):")
+    matrix = []
+    for i in range(rows):
+        row = []
+        for j in range(cols):
+            val = float(input(f"Enter {name}[{i}][{j}]: "))
+            row.append(val)
+        matrix.append(row)
+    return matrix
+
+# Function to display a matrix
+def display_matrix(matrix, name="Result"):
+    print(f"\n{name}:")
+    for row in matrix:
+        print("  ", row)
+
+# Matrix Addition
+def add_matrices(A, B):
+    result = []
+    for i in range(len(A)):
+        row = []
+        for j in range(len(A[0])):
+            row.append(A[i][j] + B[i][j])
+        result.append(row)
+    return result
+
+# Matrix Multiplication
+def multiply_matrices(A, B):
+    result = []
+    for i in range(len(A)):
+        row = []
+        for j in range(len(B[0])):
+            sum = 0
+            for k in range(len(B)):
+                sum += A[i][k] * B[k][j]
+            row.append(sum)
+        result.append(row)
+    return result
+
+# Scalar Multiplication
+def scalar_multiply(matrix, scalar):
+    result = []
+    for row in matrix:
+        result.append([scalar * x for x in row])
+    return result
+
+# Main program
+print("Matrix Operations without using libraries")
+
+# Input size of Matrix A
+rows_A = int(input("Enter number of rows for Matrix A: "))
+cols_A = int(input("Enter number of columns for Matrix A: "))
+A = input_matrix(rows_A, cols_A, "Matrix A")
+
+# Input size of Matrix B
+rows_B = int(input("Enter number of rows for Matrix B: "))
+cols_B = int(input("Enter number of columns for Matrix B: "))
+B = input_matrix(rows_B, cols_B, "Matrix B")
+
+# Matrix Addition (only if sizes are same)
+if rows_A == rows_B and cols_A == cols_B:
+    add_result = add_matrices(A, B)
+    display_matrix(add_result, "A + B")
+else:
+    print("\nMatrix addition not possible: Dimensions do not match.")
+
+# Matrix Multiplication (only if cols of A == rows of B)
+if cols_A == rows_B:
+    mul_result = multiply_matrices(A, B)
+    display_matrix(mul_result, "A x B")
+else:
+    print("\nMatrix multiplication not possible: Columns of A must match rows of B.")
+
+# Scalar Multiplication
+scalar = float(input("\nEnter scalar value for multiplication: "))
+scalar_result = scalar_multiply(A, scalar)
+display_matrix(scalar_result, f"{scalar} x A")

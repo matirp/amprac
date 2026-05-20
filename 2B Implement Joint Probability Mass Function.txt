@@ -1,0 +1,51 @@
+# Program: Joint Probability Mass Function (Joint PMF)
+import numpy as np
+import matplotlib.pyplot as plt
+
+# ----------------------------
+# STEP 1: Define sample space
+# ----------------------------
+# Example: Roll of 2 dice
+# Random variable X = outcome of Die 1
+# Random variable Y = outcome of Die 2
+
+die_outcomes = [1, 2, 3, 4, 5, 6]
+
+# Total possible outcomes = 36
+sample_space = [(x, y) for x in die_outcomes for y in die_outcomes]
+
+# ----------------------------
+# STEP 2: Compute Joint PMF
+# ----------------------------
+# Probability of each pair (x,y) is 1/36 since fair dice
+joint_pmf = {}
+for (x, y) in sample_space:
+    joint_pmf[(x, y)] = 1/36
+
+# ----------------------------
+# STEP 3: Store probabilities in matrix form
+# ----------------------------
+pmf_matrix = np.zeros((6, 6))  # 6x6 matrix for dice
+
+for x in die_outcomes:
+    for y in die_outcomes:
+        pmf_matrix[x-1, y-1] = joint_pmf[(x, y)]
+
+# ----------------------------
+# STEP 4: Visualization using heatmap
+# ----------------------------
+plt.figure(figsize=(7,6))
+plt.imshow(pmf_matrix, cmap="Blues", interpolation="nearest")
+
+# Add values on each cell
+for i in range(6):
+    for j in range(6):
+        plt.text(j, i, f"{pmf_matrix[i,j]:.3f}", ha='center', va='center', color='black')
+
+plt.title("Joint Probability Mass Function (2 Dice)")
+plt.xlabel("Y (Die 2)")
+plt.ylabel("X (Die 1)")
+plt.colorbar(label="Probability")
+plt.xticks(np.arange(6), die_outcomes)
+plt.yticks(np.arange(6), die_outcomes)
+plt.show()

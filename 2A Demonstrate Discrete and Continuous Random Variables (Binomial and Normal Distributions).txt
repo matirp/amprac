@@ -1,0 +1,54 @@
+# AM Practical - Discrete and Continuous Random Variables
+# Topic: Demonstrating Binomial (Discrete) & Normal (Continuous) Distributions
+
+import numpy as np
+import matplotlib.pyplot as plt
+import scipy.stats as stats
+
+# ------------------------------
+# 1. DISCRETE RANDOM VARIABLE: BINOMIAL DISTRIBUTION
+# ------------------------------
+n = 10   # number of trials
+p = 0.5  # probability of success
+
+# Possible outcomes
+x_binomial = np.arange(0, n+1)
+
+# Probability Mass Function (PMF)
+pmf_binomial = stats.binom.pmf(x_binomial, n, p)
+
+# ------------------------------
+# 2. CONTINUOUS RANDOM VARIABLE: NORMAL DISTRIBUTION
+# ------------------------------
+mu = 0     # mean
+sigma = 1  # standard deviation
+
+# Range of values
+x_normal = np.linspace(-5, 4, 100)
+
+# Probability Density Function (PDF)
+pdf_normal = stats.norm.pdf(x_normal, mu, sigma)
+
+# ------------------------------
+# 3. PLOTTING
+# ------------------------------
+plt.figure(figsize=(12, 5))
+
+# Plot Binomial Distribution
+plt.subplot(1, 2, 1)
+plt.stem(x_binomial, pmf_binomial, basefmt=" ")
+plt.title('Binomial Distribution (n=10, p=0.5)')
+plt.xlabel('Number of Successes')
+plt.ylabel('Probability')
+plt.grid(True)
+
+# Plot Normal Distribution
+plt.subplot(1, 2, 2)
+plt.plot(x_normal, pdf_normal, 'r', lw=2)
+plt.title('Normal Distribution (μ=0, σ=1)')
+plt.xlabel('Value')
+plt.ylabel('Probability Density')
+plt.grid(True)
+
+plt.tight_layout()
+plt.show()

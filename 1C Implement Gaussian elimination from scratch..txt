@@ -1,0 +1,37 @@
+def gaussian_elimination(A, b):
+    n = len(b)
+
+    # Forward Elimination
+    for i in range(n):               #0, 1, 2
+        # Make the diagonal 1
+        pivot = A[i][i]              #2
+        for j in range(n):        #0, 1, 2
+            A[i][j] = A[i][j] / pivot  #1
+        b[i] /= pivot
+
+        # Eliminate below
+        for k in range(i+1, n):  #1
+            factor = A[k][i]     #A[1][0] = 2
+            for j in range(i, n):   #0
+                A[k][j] = A[k][j] - factor * A[i][j]     #2 - 2 *  1 = 0
+            b[k] -= factor * b[i]
+
+    # Back Substitution
+    x = [0] * n
+    for i in range(n-1, -1, -1):
+        x[i] = b[i]
+        for j in range(i+1, n):
+            x[i] -= A[i][j] * x[j]
+    return x
+
+# Example System
+A = [[2.0, 1.0, -1.0],
+     [-3.0, -1.0, 2.0],
+     [-2.0, 1.0, 2.0]]
+
+b = [8.0, -11.0, -3.0]
+
+# Solve using Gaussian Elimination
+solution = gaussian_elimination(A, b)
+
+print("Solution of the system:", solution)

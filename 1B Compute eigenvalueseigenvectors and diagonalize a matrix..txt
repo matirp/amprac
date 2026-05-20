@@ -1,0 +1,40 @@
+import math
+
+def compute_eigen_2x2(matrix):
+    a, b, c, d = matrix[0][0], matrix[0][1], matrix[1][0], matrix[1][1]
+
+    # Characteristic Equation: λ² - (a+d)λ + (ad - bc) = 0
+    trace = a + d
+    determinant = a*d - b*c
+
+    discriminant = trace**2 - 4*determinant
+
+    if discriminant < 0:
+        print("Complex eigenvalues, not supported here.")
+        return None, None
+
+    sqrt_disc = math.sqrt(discriminant)  #sqrt_disc = discriminant ** 0.5
+
+    lambda1 = (trace + sqrt_disc) / 2
+    lambda2 = (trace - sqrt_disc) / 2
+
+    # Find eigenvectors manually (one for each eigenvalue)
+    def find_vector(lam):
+        # (A - λI)v = 0 -> Solve: (a - λ)v1 + bv2 = 0
+        # Choose v2 = 1
+        v1 = -(b) / (a - lam) if a - lam != 0 else 1
+        return [v1, 1]
+
+    eigenvector1 = find_vector(lambda1)
+    eigenvector2 = find_vector(lambda2)
+
+    return [lambda1, lambda2], [eigenvector1, eigenvector2]
+
+# Example 2x2 matrix
+A = [[1, 2],
+     [5, 4]]
+
+eigenvalues, eigenvectors = compute_eigen_2x2(A)
+
+print("Eigenvalues:", eigenvalues)
+print("Eigenvectors:", eigenvectors)
